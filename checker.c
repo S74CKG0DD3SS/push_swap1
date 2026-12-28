@@ -9,7 +9,7 @@ int	main(int argc, char **argv)
 	bzero(&tools, sizeof(t_tools));
 	if (!parse_checker_args(argc, argv, &tools))
 	{
-		write(2, ""Error\n", 6);
+		write(2, "Error\n", 6);
 		free_stack(&tools.a);
 		return (1);
 	}

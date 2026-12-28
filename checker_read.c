@@ -7,13 +7,13 @@ static int	read_instruction(char *instruction)
 	int		bytes;
 
 	i = 0;
-	while (i < 3)
+	while (1)
 	{
 		bytes = read(0, &c, 1);
-		if (bytes <= 0)
+		if (bytes <= 0 || c == '\n')
 			break ;
-		if (c == '\n')
-			break ;
+		if (i == 3)
+			return (-1);
 		instruction[i++] = c;
 	}
 	instruction[i] = '\0';
@@ -21,8 +21,6 @@ static int	read_instruction(char *instruction)
 		return (-1);
 	if (i == 0 && bytes == 0)
 		return (0);
-	if (i == 3)
-		return (-1);
 	return (1);
 }
 

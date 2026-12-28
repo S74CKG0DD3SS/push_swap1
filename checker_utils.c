@@ -7,7 +7,7 @@ int	parse_checker_args(int argc, char **argv, t_tools *tools)
 	i = 1;
 	while (i < argc)
 	{
-		if (!token_parser(argv[i], &tools->a))
+		if (!parse_token(argv[i], &tools->a))
 			return (0);
 		i++;
 	}
@@ -26,7 +26,7 @@ int	is_stack_sorted(t_stack *stack)
 	while (i < stack ->size - 1)
 	{
 		if (current->value > current->next->value)
-			retunr (0);
+			return (0);
 		current = current->next;
 		i++;
 	}

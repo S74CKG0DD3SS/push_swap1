@@ -1,3 +1,5 @@
+#include "push_swap.h"
+
 int execute_instruction(t_tools *t, char *instruction)
 {
     if (!ft_strcmp(instruction, "sa"))
