@@ -1,60 +1,49 @@
-
 NAME = push_swap
-BONUS_NAME = checker
 
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
 
-OP_SRC = push_ops.c \
-         swap_ops.c \
-         rot_ops.c \
-         rev_rot_ops.c
-
-WRITE_OP_SRC = write_ops1.c \
-               write_ops2.c
+LIBFT_DIR = libft
+LIBFT = $(LIBFT_DIR)/libft.a
 
 SRC = main.c \
       parse.c \
       parse_utils.c \
-      sort_simple.c \
-      sort_medium.c \
-      sort_complex.c \
-      dispatch.c \
-      disorder.c \
-      bench.c \
-      split_ws.c \
+      ft_isspace.c \
+      split_perso.c \
       stack.c \
-      $(OP_SRC) \
-      $(WRITE_OP_SRC) \lib.c
-
-BONUS_SRC = checker.c \
-            checker_ops.c \
-            checker_read.c \
-            checker_utils.c \
-            parse.c \
-            utils.c \
-            $(OP_SRC) \lib.c
+      disorder.c \
+      algo_starter.c \
+      simple_sort.c \
+      medium_sort.c \
+      complex_sort.c \
+      pushes_op.c \
+      swap.c \
+      rotate.c \
+      rev_rotate.c \
+      bench.c
 
 OBJ = $(SRC:.c=.o)
-BONUS_OBJ = $(BONUS_SRC:.c=.o)
 
 all: $(NAME)
 
-$(NAME): $(OBJ)
-	$(CC) $(CFLAGS) $(OBJ) -o $(NAME)
+$(LIBFT):
+	$(MAKE) -C $(LIBFT_DIR)
 
-bonus: $(BONUS_NAME)
+%.o: %.c push_swap.h $(LIBFT_DIR)/libft.h
+	$(CC) $(CFLAGS) -c $< -o $@
 
-$(BONUS_NAME): $(BONUS_OBJ)
-	$(CC) $(CFLAGS) $(BONUS_OBJ) -o $(BONUS_NAME)
+$(NAME): $(OBJ) $(LIBFT)
+	$(CC) $(CFLAGS) $(OBJ) $(LIBFT) -o $(NAME)
 
 clean:
-	rm -f $(OBJ) $(BONUS_OBJ)
+	$(MAKE) -C $(LIBFT_DIR) clean
+	rm -f $(OBJ)
 
 fclean: clean
-	rm -f $(NAME) $(BONUS_NAME)
+	$(MAKE) -C $(LIBFT_DIR) fclean
+	rm -f $(NAME)
 
 re: fclean all
 
-.PHONY: all bonus clean fclean re
-
+.PHONY: all clean fclean re

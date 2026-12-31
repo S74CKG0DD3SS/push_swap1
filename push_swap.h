@@ -1,12 +1,22 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   push_swap.h                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: anel-kam <anel-kam@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/20 15:05:12 by anel-kam          #+#    #+#             */
+/*   Updated: 2026/12/30 15:32:12 by anel-kam         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
 # include <unistd.h>
 # include <stdlib.h>
-# include <stdio.h>
-# include <strings.h>
 # include <limits.h>
+# include "libft/libft.h"
 
 typedef enum e_operations
 {
@@ -32,79 +42,86 @@ typedef enum e_strategy
 	COMPLEX_STRATEGY
 }	t_strategy;
 
-typedef struct node
+typedef struct s_node
 {
 	int				value;
 	int				rank;
-	struct node		*previous;
-	struct node		*next;
+	struct s_node	*previous;
+	struct s_node	*next;
 }	t_node;
 
-typedef struct stack
+typedef struct s_stack
 {
 	t_node	*top;
 	int		size;
 }	t_stack;
 
-typedef struct tools
+typedef struct s_tools
 {
 	t_stack		a;
 	t_stack		b;
 	t_strategy	strategy;
 	t_strategy	effective;
 	int			bench;
+	int			silent;
 	double		disorder;
 	int			ops[COUNT_OP];
 	int			total_operations;
-	int			silent;
 }	t_tools;
 
-/* Parsing and utilities */
 int		ft_isspace(char c);
-char	**split_perso(const char *s);
-void	free_stack(t_stack *stack);
-char	**free_all(char **copy, int i);
-double	compute_disorder(t_stack *a);
-void	rank_stack(t_stack *a);
-void	ft_bzero(void *s, size_t n);
-void	*ft_memset(void *s, int c, size_t n);
-int	ft_strcmp(const char *s1, const char *s2);
-int	parse_token(const char *arg, t_stack *a);
 
-/* Sorting */
+char	**free_all(char **copy, int i);
+char	**split_perso(char const *s);
+
+int		ft_strcmp(const char *s1, const char *s2);
+int		strat_setter(t_tools *t, t_strategy s, int *set_strat);
+int		flag_identifier(char *av, t_tools *t, int *set_strat);
+int		arg_parser(int ac, char **av, t_tools *t);
+
+int		atoi_perso(const char *s, int *value);
+int		duplicate_checker(t_stack *stack_a, int value);
+int		token_parser(const char *av, t_stack *a);
+int		check_sort(t_stack *stack);
+int		find_small_rank(t_stack *stack, int target);
+
+void	free_stack(t_stack *stack);
+t_node	*create_node(int value);
+int		node_linker(t_stack *stack, int value);
+void	top_insertion(t_stack *stack, t_node *node);
+t_node	*detach_top(t_stack *stack);
+
+double	compute_disorder(t_stack *a);
+int		node_rank(t_stack *a, int value);
+void	rank_stack(t_stack *a);
+
+void	effective_selector(t_tools *t);
 void	strat_runner(t_tools *t);
 
-/* Stack operations without printing */
-void	op_sa(t_tools *t);
-void	op_sb(t_tools *t);
-void	op_ss(t_tools *t);
-void	op_pa(t_tools *t);
-void	op_pb(t_tools *t);
-void	op_ra(t_tools *t);
-void	op_rb(t_tools *t);
-void	op_rr(t_tools *t);
-void	op_rra(t_tools *t);
-void	op_rrb(t_tools *t);
-void	op_rrr(t_tools *t);
+void	sort_three(t_tools *t);
+void	simple_sort(t_tools *t);
 
-/* Operations with output and statistics */
-void	sa(t_tools *t);
-void	sb(t_tools *t);
-void	ss(t_tools *t);
-void	pa(t_tools *t);
-void	pb(t_tools *t);
-void	ra(t_tools *t);
-void	rb(t_tools *t);
-void	rr(t_tools *t);
-void	rra(t_tools *t);
-void	rrb(t_tools *t);
-void	rrr(t_tools *t);
+void	medium_sort(t_tools *t);
 
-/* Checker */
-int		parse_checker_args(int argc, char **argv, t_tools *t);
-int		is_stack_sorted(t_stack *a);
-int		execute_instruction(t_tools *t, char *instruction);
-int		read_instructions(t_tools *t);
+void	complex_sort(t_tools *t);
+
+void	pb_op(t_tools *t);
+void	pa_op(t_tools *t);
+
+void	op_recorder(t_tools *t, t_operations op, const char *name);
+void	swap_top(t_stack *stack);
+void	sa_op(t_tools *t);
+void	sb_op(t_tools *t);
+void	ss_op(t_tools *t);
+
+void	ra_op(t_tools *t);
+void	rb_op(t_tools *t);
+void	rr_op(t_tools *t);
+
+void	rra_op(t_tools *t);
+void	rrb_op(t_tools *t);
+void	rrr_op(t_tools *t);
+
+void	print_bench(t_tools *t);
 
 #endif
-
