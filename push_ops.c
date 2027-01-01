@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   push_ops.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: roel-oua <<roel-oua@student.1337.ma>>      +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2027/01/01 15:21:45 by roel-oua          #+#    #+#             */
+/*   Updated: 2027/01/01 16:05:22 by roel-oua         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 t_node	*detach_top(t_stack *stack)
@@ -45,7 +57,7 @@ void	insert_top(t_stack *stack, t_node *node)
 	stack->size++;
 }
 
-void	op_pa(t_tools *t)
+void	pa_op(t_tools *t)
 {
 	t_node	*node;
 
@@ -53,9 +65,10 @@ void	op_pa(t_tools *t)
 		return ;
 	node = detach_top(&t->b);
 	insert_top(&t->a, node);
+	record_op(t, PA_OP, "pa\n");
 }
 
-void	op_pb(t_tools *t)
+void	pb_op(t_tools *t)
 {
 	t_node	*node;
 
@@ -63,4 +76,5 @@ void	op_pb(t_tools *t)
 		return ;
 	node = detach_top(&t->a);
 	insert_top(&t->b, node);
+	record_op(t, PB_OP, "pa\n");
 }

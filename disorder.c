@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   disorder.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: anel-kam <anel-kam@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: roel-oua <<roel-oua@student.1337.ma>>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 14:19:40 by anel-kam          #+#    #+#             */
-/*   Updated: 2026/12/30 15:31:22 by anel-kam         ###   ########.fr       */
+/*   Updated: 2027/01/01 14:47:22 by roel-oua         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,38 +51,4 @@ double	compute_disorder(t_stack *a)
 		index++;
 	}
 	return ((double)mistakes / (double)total_pairs);
-}
-
-int	node_rank(t_stack *a, int value)
-{
-	t_node	*tmp;
-	int		rank;
-	int		j;
-
-	j = 0;
-	rank = 0;
-	tmp = a->top;
-	while (j < a->size)
-	{
-		if (tmp->value < value)
-			rank++;
-		tmp = tmp->next;
-		j++;
-	}
-	return (rank);
-}
-
-void	rank_stack(t_stack *a)
-{
-	t_node	*cur_node;
-	int		index;
-
-	index = 0;
-	cur_node = a->top;
-	while (index < a->size)
-	{
-		cur_node->rank = node_rank(a, cur_node->value);
-		cur_node = cur_node->next;
-		index++;
-	}
 }

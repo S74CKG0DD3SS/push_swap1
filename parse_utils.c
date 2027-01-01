@@ -3,43 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   parse_utils.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: anel-kam <anel-kam@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: roel-oua <<roel-oua@student.1337.ma>>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 15:04:47 by anel-kam          #+#    #+#             */
-/*   Updated: 2026/12/30 15:31:53 by anel-kam         ###   ########.fr       */
+/*   Updated: 2027/01/01 14:19:20 by roel-oua         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
-int	atoi_perso(const char *s, int *value)
-{
-	long	result;
-	int		sign;
-	int		digit;
-
-	if (!s || !*s)
-		return (0);
-	sign = 1;
-	if (*s == '-' || *s == '+')
-		if (*s++ == '-')
-			sign = -1;
-	if (!*s)
-		return (0);
-	result = 0;
-	while (*s)
-	{
-		if (*s < '0' || *s > '9')
-			return (0);
-		digit = *s++ - '0';
-		if (result > 214748364L || (result == 214748364L
-				&& digit > 7 + (sign == -1)))
-			return (0);
-		result = result * 10 + digit;
-	}
-	*value = (int)(result * sign);
-	return (1);
-}
 
 int	duplicate_checker(t_stack *stack_a, int value)
 {

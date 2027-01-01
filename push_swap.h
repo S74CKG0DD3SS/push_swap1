@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: anel-kam <anel-kam@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: roel-oua <<roel-oua@student.1337.ma>>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 15:05:12 by anel-kam          #+#    #+#             */
-/*   Updated: 2026/12/30 15:32:12 by anel-kam         ###   ########.fr       */
+/*   Updated: 2027/01/01 16:07:00 by roel-oua         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,6 @@
 # include <unistd.h>
 # include <stdlib.h>
 # include <limits.h>
-# include "libft/libft.h"
 
 typedef enum e_operations
 {
@@ -82,17 +81,17 @@ int		arg_parser(int ac, char **av, t_tools *t);
 int		atoi_perso(const char *s, int *value);
 int		duplicate_checker(t_stack *stack_a, int value);
 int		token_parser(const char *av, t_stack *a);
+void	ft_bzero(void *s, size_t n);
 int		check_sort(t_stack *stack);
 int		find_small_rank(t_stack *stack, int target);
 
 void	free_stack(t_stack *stack);
 t_node	*create_node(int value);
 int		node_linker(t_stack *stack, int value);
-void	top_insertion(t_stack *stack, t_node *node);
+void	insert_top(t_stack *stack, t_node *node);
 t_node	*detach_top(t_stack *stack);
 
 double	compute_disorder(t_stack *a);
-int		node_rank(t_stack *a, int value);
 void	rank_stack(t_stack *a);
 
 void	effective_selector(t_tools *t);
@@ -108,8 +107,7 @@ void	complex_sort(t_tools *t);
 void	pb_op(t_tools *t);
 void	pa_op(t_tools *t);
 
-void	op_recorder(t_tools *t, t_operations op, const char *name);
-void	swap_top(t_stack *stack);
+void	record_op(t_tools *t, t_operations op, const char *name);
 void	sa_op(t_tools *t);
 void	sb_op(t_tools *t);
 void	ss_op(t_tools *t);

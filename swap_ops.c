@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   swap_ops.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: roel-oua <<roel-oua@student.1337.ma>>      +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2027/01/01 15:22:18 by roel-oua          #+#    #+#             */
+/*   Updated: 2027/01/01 16:04:48 by roel-oua         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 static void	swap_top(t_stack *stack)
@@ -15,24 +27,27 @@ static void	swap_top(t_stack *stack)
 	stack->top->next->rank = tmp_rank;
 }
 
-void	op_sa(t_tools *t)
+void	sa_op(t_tools *t)
 {
 	if (t->a.size < 2)
 		return ;
 	swap_top(&t->a);
+	record_op(t, SA_OP, "sa\n");
 }
 
-void	op_sb(t_tools *t)
+void	sb_op(t_tools *t)
 {
 	if (t->b.size < 2)
 		return ;
 	swap_top(&t->b);
+	record_op(t, SB_OP, "sb\n");
 }
 
-void	op_ss(t_tools *t)
+void	ss_op(t_tools *t)
 {
 	if (t->a.size < 2 && t->b.size < 2)
 		return ;
 	swap_top(&t->a);
 	swap_top(&t->b);
+	record_op(t, SS_OP, "ss\n");
 }

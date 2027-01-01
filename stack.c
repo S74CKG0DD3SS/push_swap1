@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   stack.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: anel-kam <anel-kam@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: roel-oua <<roel-oua@student.1337.ma>>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 22:41:25 by anel-kam          #+#    #+#             */
-/*   Updated: 2026/12/30 15:32:45 by anel-kam         ###   ########.fr       */
+/*   Updated: 2026/12/31 22:43:15 by roel-oua         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,49 +71,4 @@ int	node_linker(t_stack *stack, int value)
 	}
 	stack->size++;
 	return (1);
-}
-
-void	top_insertion(t_stack *stack, t_node *node)
-{
-	t_node	*tmp_node;
-
-	if (!node)
-		return ;
-	if (stack->size == 0)
-	{
-		node->next = node;
-		node->previous = node;
-		stack->top = node;
-	}
-	else
-	{
-		tmp_node = stack->top->previous;
-		node->next = stack->top;
-		node->previous = tmp_node;
-		tmp_node->next = node;
-		stack->top->previous = node;
-		stack->top = node;
-	}
-	stack->size++;
-}
-
-t_node	*detach_top(t_stack *stack)
-{
-	t_node	*node;
-
-	if (!stack || stack->size == 0)
-		return (NULL);
-	node = stack->top;
-	if (stack->size == 1)
-		stack->top = NULL;
-	else
-	{
-		node->previous->next = node->next;
-		node->next->previous = node->previous;
-		stack->top = node->next;
-	}
-	node->next = node;
-	node->previous = node;
-	stack->size--;
-	return (node);
 }

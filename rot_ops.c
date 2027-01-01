@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   rot_ops.c                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: roel-oua <<roel-oua@student.1337.ma>>      +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2027/01/01 15:22:02 by roel-oua          #+#    #+#             */
+/*   Updated: 2027/01/01 16:04:30 by roel-oua         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 void	record_op(t_tools *t, t_operations op, const char *name)
@@ -14,27 +26,23 @@ void	record_op(t_tools *t, t_operations op, const char *name)
 	write(1, name, len);
 }
 
-void	RRR(t_tools *t)
-{
-	op_rrr(t);
-	record_op(t, RRR_OP, "rrr\n");
-}
-
-void	op_ra(t_tools *t)
+void	ra_op(t_tools *t)
 {
 	if (t->a.size < 2)
 		return ;
 	t->a.top = t->a.top->next;
+	record_op(t, RA_OP, "ra\n");
 }
 
-void	op_rb(t_tools *t)
+void	rb_op(t_tools *t)
 {
 	if (t->b.size < 2)
 		return ;
 	t->b.top = t->b.top->next;
+	record_op(t, RB_OP, "ra\n");
 }
 
-void	op_rr(t_tools *t)
+void	rr_op(t_tools *t)
 {
 	if (t->a.size < 2 && t->b.size < 2)
 		return ;
@@ -42,4 +50,5 @@ void	op_rr(t_tools *t)
 		t->a.top = t->a.top->next;
 	if (t->b.size >= 2)
 		t->b.top = t->b.top->next;
+	record_op(t, RR_OP, "rr\n");
 }
