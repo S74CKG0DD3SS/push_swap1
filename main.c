@@ -3,13 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: roel-oua <roel-oua@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: anel-kam <anel-kam@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 15:04:34 by anel-kam          #+#    #+#             */
-/*   Updated: 2027/01/01 17:47:58 by roel-oua         ###   ########.fr       */
+/*   Updated: 2027/01/01 18:03:25 by anel-kam         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include <stdio.h>
 #include "push_swap.h"
 
 static void	error_exit(t_tools *tools)
@@ -19,7 +20,6 @@ static void	error_exit(t_tools *tools)
 	write(2, "Error\n", 6);
 	exit(1);
 }
-#include <stdio.h>
 
 int	main(int ac, char **av)
 {

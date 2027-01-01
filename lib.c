@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   lib.c                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: roel-oua <roel-oua@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: anel-kam <anel-kam@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2027/01/01 15:22:51 by roel-oua          #+#    #+#             */
-/*   Updated: 2027/01/01 17:47:56 by roel-oua         ###   ########.fr       */
+/*   Updated: 2027/01/01 18:45:33 by anel-kam         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,6 +42,7 @@ void	ft_bzero(void *s, size_t n)
 {
 	ft_memset(s, 0, n);
 }
+
 int	ft_isspace(char c)
 {
 	return (c == ' ' || (c >= 9 && c <= 13));

@@ -3,24 +3,24 @@
 /*                                                        :::      ::::::::   */
 /*   checker_ops4_bonus.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: roel-oua <roel-oua@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: anel-kam <anel-kam@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2027/01/01 15:21:07 by roel-oua          #+#    #+#             */
-/*   Updated: 2027/01/01 17:47:36 by roel-oua         ###   ########.fr       */
+/*   Updated: 2027/01/01 18:02:54 by anel-kam         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "checker_bonus.h"
 
-void checker_rrb(t_tools1 *t)
+void	checker_rrb(t_tools1 *t)
 {
-    reverse_rotate_stack(&t->b);
+	reverse_rotate_stack(&t->b);
 }
 
-void checker_rrr(t_tools1 *t)
+void	checker_rrr(t_tools1 *t)
 {
-    reverse_rotate_stack(&t->a);
-    reverse_rotate_stack(&t->b);
+	reverse_rotate_stack(&t->a);
+	reverse_rotate_stack(&t->b);
 }
 
 int	duplicate_checker_bonus(t_stack1 *stack_a, int value)
@@ -65,6 +65,7 @@ int	node_linker_bonus(t_stack1 *stack, int value)
 	stack->size++;
 	return (1);
 }
+
 t_node1	*create_node_bonus(int value)
 {
 	t_node1	*node;

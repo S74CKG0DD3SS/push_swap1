@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: roel-oua <roel-oua@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: anel-kam <anel-kam@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 15:04:59 by anel-kam          #+#    #+#             */
-/*   Updated: 2027/01/01 17:48:06 by roel-oua         ###   ########.fr       */
+/*   Updated: 2027/01/01 18:11:33 by anel-kam         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,8 +25,12 @@ int	flag_identifier(char *av, t_tools *t, int *set_strat)
 {
 	if (ft_strcmp(av, "--bench") == 0)
 	{
-		t->bench = 1;
-		return (1);
+		if (t->bench == 0)
+		{
+			t->bench = 1;
+			return (1);
+		}
+		return (-1);
 	}
 	if (ft_strcmp(av, "--simple") == 0)
 		return (strat_setter(t, SIMPLE_STRATEGY, set_strat));

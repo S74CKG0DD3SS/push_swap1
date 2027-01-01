@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   checker_utils_bonus.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: roel-oua <roel-oua@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: anel-kam <anel-kam@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2027/01/01 15:21:17 by roel-oua          #+#    #+#             */
-/*   Updated: 2027/01/01 17:47:44 by roel-oua         ###   ########.fr       */
+/*   Updated: 2027/01/01 18:02:59 by anel-kam         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,6 +44,7 @@ int	is_stack_sorted(t_stack1 *stack)
 	}
 	return (1);
 }
+
 int	parse_token_bonus(const char *av, t_stack1 *a)
 {
 	char	**parts;
@@ -63,13 +64,15 @@ int	parse_token_bonus(const char *av, t_stack1 *a)
 	while (index < total)
 	{
 		if (!atoi_perso(parts[index], &value)
-			|| !duplicate_checker_bonus(a, value) || !node_linker_bonus(a, value))
+			|| !duplicate_checker_bonus(a, value)
+			|| !node_linker_bonus(a, value))
 			return (free_all_bonus(parts, total), 0);
 		index++;
 	}
 	free_all_bonus(parts, total);
 	return (1);
 }
+
 void	free_stack_bonus(t_stack1 *stack)
 {
 	t_node1	*node;
@@ -90,6 +93,7 @@ void	free_stack_bonus(t_stack1 *stack)
 	stack->top = NULL;
 	stack->size = 0;
 }
+
 char	**free_all_bonus(char **copy, int i)
 {
 	if (!copy)
@@ -102,5 +106,3 @@ char	**free_all_bonus(char **copy, int i)
 	free(copy);
 	return (NULL);
 }
-
-

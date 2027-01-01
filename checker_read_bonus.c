@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   checker_read_bonus.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: roel-oua <roel-oua@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: anel-kam <anel-kam@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2027/01/01 15:21:12 by roel-oua          #+#    #+#             */
-/*   Updated: 2027/01/01 17:47:39 by roel-oua         ###   ########.fr       */
+/*   Updated: 2027/01/01 18:02:57 by anel-kam         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,4 +52,3 @@ int	read_instructions(t_tools1 *t)
 		return (0);
 	return (1);
 }
-
