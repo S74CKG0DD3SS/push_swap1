@@ -19,7 +19,7 @@ SRC = main.c \
       rot_ops.c \
       rev_rot_ops.c \
       bench.c\
-      Ranking.c\
+      ranking.c\
       lib.c
 
 OBJ = $(SRC:.c=.o)
