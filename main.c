@@ -32,12 +32,13 @@ int	main(int ac, char **av)
 	if (tools.a.size == 0)
 		return (0);
 	tools.disorder = compute_disorder(&tools.a);
-	effective_selector(&tools);
 	if (tools.disorder > 0.0)
 	{
 		rank_stack(&tools.a);
 		strat_runner(&tools);
 	}
+	else
+		effective_selector(&tools);
 	if (tools.bench)
 		print_bench(&tools);
 	free_stack(&tools.a);
