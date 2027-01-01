@@ -6,7 +6,7 @@
 /*   By: roel-oua <<roel-oua@student.1337.ma>>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2027/01/01 15:22:02 by roel-oua          #+#    #+#             */
-/*   Updated: 2027/01/01 16:04:30 by roel-oua         ###   ########.fr       */
+/*   Updated: 2027/01/01 17:08:56 by roel-oua         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,8 +18,6 @@ void	record_op(t_tools *t, t_operations op, const char *name)
 
 	t->ops[op]++;
 	t->total_operations++;
-	if (t->silent)
-		return ;
 	len = 0;
 	while (name[len])
 		len++;
@@ -39,7 +37,7 @@ void	rb_op(t_tools *t)
 	if (t->b.size < 2)
 		return ;
 	t->b.top = t->b.top->next;
-	record_op(t, RB_OP, "ra\n");
+	record_op(t, RB_OP, "rb\n");
 }
 
 void	rr_op(t_tools *t)

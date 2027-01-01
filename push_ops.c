@@ -6,7 +6,7 @@
 /*   By: roel-oua <<roel-oua@student.1337.ma>>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2027/01/01 15:21:45 by roel-oua          #+#    #+#             */
-/*   Updated: 2027/01/01 16:05:22 by roel-oua         ###   ########.fr       */
+/*   Updated: 2027/01/01 16:35:02 by roel-oua         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,5 +76,5 @@ void	pb_op(t_tools *t)
 		return ;
 	node = detach_top(&t->a);
 	insert_top(&t->b, node);
-	record_op(t, PB_OP, "pa\n");
+	record_op(t, PB_OP, "pb\n");
 }

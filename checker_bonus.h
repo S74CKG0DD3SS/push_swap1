@@ -6,12 +6,12 @@
 /*   By: roel-oua <<roel-oua@student.1337.ma>>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2027/01/01 15:20:33 by roel-oua          #+#    #+#             */
-/*   Updated: 2027/01/01 16:15:22 by roel-oua         ###   ########.fr       */
+/*   Updated: 2027/01/01 17:39:19 by roel-oua         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef CHECKER_H
-# define CHECKER_H
+#ifndef CHECKER_BONUSH
+# define CHECKER_BONUSH
 
 # include <stdlib.h>
 # include <unistd.h>

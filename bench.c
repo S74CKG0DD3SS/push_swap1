@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   bench.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: anel-kam <anel-kam@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: roel-oua <<roel-oua@student.1337.ma>>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/30 15:30:18 by anel-kam          #+#    #+#             */
-/*   Updated: 2026/12/30 15:39:27 by anel-kam         ###   ########.fr       */
+/*   Updated: 2027/01/01 17:20:24 by roel-oua         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,9 +44,9 @@ static void	print_strategy(t_tools *t)
 	else
 		put_str_err("Complex / ");
 	if (t->effective == SIMPLE_STRATEGY)
-		put_str_err("O(n^2)\n");
+		put_str_err("O(n²)\n");
 	else if (t->effective == MEDIUM_STRATEGY)
-		put_str_err("O(n*sqrt(n))\n");
+		put_str_err("O(n√n)\n");
 	else
 		put_str_err("O(n log n)\n");
 }

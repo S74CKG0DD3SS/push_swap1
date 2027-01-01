@@ -6,7 +6,7 @@
 /*   By: roel-oua <<roel-oua@student.1337.ma>>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 15:05:12 by anel-kam          #+#    #+#             */
-/*   Updated: 2027/01/01 16:07:00 by roel-oua         ###   ########.fr       */
+/*   Updated: 2027/01/01 17:19:20 by roel-oua         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,7 +62,6 @@ typedef struct s_tools
 	t_strategy	strategy;
 	t_strategy	effective;
 	int			bench;
-	int			silent;
 	double		disorder;
 	int			ops[COUNT_OP];
 	int			total_operations;
